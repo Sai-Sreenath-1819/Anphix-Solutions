@@ -24,3 +24,6 @@ Date, phase/step, change, files, reason, tests/results, known limitations, commi
 
 ### Batch 1 - Branding and homepage redesign
 Plain navy hero, original logo, rewritten content, service cards, product demos and redesigned navigation. Lint, build, 9 functional checks and npm audit passed.
+
+### Batch 2 - Services, Careers, Learn and enquiries
+Six service pages, redesigned careers, course catalogue and enquiry interface implemented. Lint, build, audit and 13 functional checks passed. Live form delivery and WhatsApp configuration pending.

@@ -7,7 +7,11 @@ import Careers from "./pages/Careers";
 import JobDetails from "./pages/JobDetails";
 import Learn from "./pages/Learn";
 import Apply from "./pages/AnphixLearnApply";
+import ServicesPage from "./pages/ServicesPage";
+import ServiceDetails from "./pages/ServiceDetails";
+import ContactPage from "./pages/ContactPage";
 import "./styles/marketing.css";
+import "./styles/innerPages.css";
 
 function NotFound() {
   return (
@@ -48,6 +52,9 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="anphix-main">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/:serviceId" element={<ServiceDetails />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/careers/:jobId" element={<JobDetails />} />
           <Route path="/anphix-learn" element={<Learn />} />

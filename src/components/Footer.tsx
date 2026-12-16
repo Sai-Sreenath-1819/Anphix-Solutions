@@ -29,8 +29,8 @@ export default function Footer() {
           <div>
             <h2>Our solutions</h2>
             <ul>
-              <li><Link to="/#services">Workforce Solutions</Link></li>
-              <li><Link to="/#services">Technology Solutions</Link></li>
+              <li><Link to="/services/recruitment">Workforce Solutions</Link></li>
+              <li><Link to="/services/web">Technology Solutions</Link></li>
               <li><Link to="/anphix-learn">Training & Career Skills</Link></li>
             </ul>
           </div>
@@ -40,7 +40,7 @@ export default function Footer() {
               <li>{COMPANY_INFO.address}</li>
               <li><a href={`tel:${COMPANY_INFO.phone.replace(/\s/g, "")}`}>{COMPANY_INFO.phone}</a></li>
               <li><a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a></li>
-              <li><Link to="/#contact">Send an enquiry</Link></li>
+              <li><Link to="/contact">Send an enquiry</Link></li>
             </ul>
           </div>
         </div>

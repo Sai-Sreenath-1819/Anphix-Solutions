@@ -24,6 +24,7 @@ export default function ServiceCard({
       <p className="service-category">{category}</p>
       <h3>{title}</h3>
       <p className="service-description">{description}</p>
+      <div className="card-action-row"><Link className="text-link" to={`/services/${id}`}>View service <ArrowForwardIcon fontSize="small" /></Link></div>
       <button
         type="button"
         className="detail-button"
@@ -36,7 +37,7 @@ export default function ServiceCard({
       </button>
       <div id={`details-${id}`} hidden={!expanded} className="service-details">
         <ul>{details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
-        <Link className="text-link" to="/#contact">Discuss your needs <ArrowForwardIcon fontSize="small" /></Link>
+        <Link className="text-link" to={`/contact?service=${id}`}>Discuss your needs <ArrowForwardIcon fontSize="small" /></Link>
       </div>
     </article>
   );

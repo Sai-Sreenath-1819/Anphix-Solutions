@@ -1,48 +1,34 @@
-import React from "react";
-import { Box, Container, Typography } from "@mui/material";
+import { Link, useSearchParams } from "react-router-dom";
+import PageIntro from "../components/ui/PageIntro";
+import { courses } from "../constants/courseCatalog";
 
-export default function Apply(): React.JSX.Element {
+export default function Apply() {
+  const [params] = useSearchParams();
+  const selected = courses.find((course) => course.id === params.get("course"));
+
   return (
-    <Box
-      id="apply"
-      sx={{
-        py: { xs: 8, md: 12 },
-        bgcolor: "background.default",
-      }}
-    >
-      <Container maxWidth="md">
-        {/* Page Header */}
-        <Box sx={{ textAlign: "center", mb: 6 }}>
-          <Typography variant="h3" fontWeight="bold" color="primary" gutterBottom>
-            Apply for Anphix Learn Courses
-          </Typography>
-          <Typography variant="h6" sx={{ opacity: 0.75 }}>
-            Fill out the application form below to enroll in your preferred track.
-          </Typography>
-        </Box>
-
-        {/* Embedded Google Form */}
-        <Box
-          sx={{
-            position: "relative",
-            width: "100%",
-            height: { xs: "900px", md: "750px" }, // Adjust for responsiveness
-            borderRadius: 3,
-            overflow: "hidden",
-            boxShadow: 3,
-          }}
-        >
-          <iframe
-            src="https://forms.gle/92aTXMQdyoxGvoMz5"
-            width="100%"
-            height="100%"
-            style={{ border: "none" }}
-          >
-            Loading…
-          </iframe>
-        </Box>
-        
-      </Container>
-    </Box>
+    <>
+      <PageIntro title={selected ? selected.title + " enquiry" : "Course enquiries"} description="Request confirmed programme details and discuss the next available learning opportunity." trail={{ label: "Anphix Learn", to: "/anphix-learn" }} />
+      <section className="marketing-section">
+        <div className="marketing-container">
+          <div className="inner-content">
+            {selected ? (
+              <div className="information-card">
+                <h2>Request course information</h2>
+                <p>{selected.summary}</p>
+                <ul>{selected.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
+                <p>We will confirm the current duration, fees, schedule and availability before enrolment.</p>
+                <Link className="marketing-button marketing-button--primary" to={`/contact?service=training&course=${selected.id}`}>Contact the learning team</Link>
+              </div>
+            ) : (
+              <div className="content-grid course-grid">
+                {courses.map((course) => <article className="information-card" key={course.id}><h2>{course.title}</h2><p>{course.summary}</p><Link className="marketing-button marketing-button--outline" to={`/contact?service=training&course=${course.id}`}>Request information</Link></article>)}
+              </div>
+            )}
+          </div>
+          <div className="section-actions"><Link className="text-link" to="/anphix-learn">View all courses</Link></div>
+        </div>
+      </section>
+    </>
   );
 }

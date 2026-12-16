@@ -14,6 +14,7 @@ export default function Navbar() {
 
   function isCurrent(to: string) {
     if (to === "/") return pathname === "/" && !hash;
+    if (to === "/services" && pathname === "/" && hash === "#services") return true;
     if (to.startsWith("/#")) return pathname + hash === to;
     return pathname === to || pathname.startsWith(to + "/") || (to === "/anphix-learn" && pathname === "/anphix-learn-apply");
   }

@@ -1,6 +1,6 @@
 export const marketingNavigation = [
   { label: "Home", to: "/" },
-  { label: "Services", to: "/#services" },
+  { label: "Services", to: "/services" },
   { label: "About", to: "/#about" },
   { label: "Careers", to: "/careers" },
   { label: "Anphix Learn", to: "/anphix-learn" },
