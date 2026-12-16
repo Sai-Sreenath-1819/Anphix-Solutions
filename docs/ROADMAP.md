@@ -23,3 +23,5 @@ Status on 16 December 2026: Phase 1 completed per user confirmation; Phase 2 in 
 Estimates were 18–28 hours for initial 10-phase static scope; structured documentation and dependency/verification issues may extend it. Re-estimate after Phase 2. Update handover after every verified checkpoint.
 
 Update: Phases 3 and 4 verified. Next batch covers Phases 5 and 6.
+
+Phase 6 excluded from V2.0. Proceed from Phase 5 services to Phase 7 careers and learning.

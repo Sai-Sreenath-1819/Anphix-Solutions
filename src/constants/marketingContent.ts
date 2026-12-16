@@ -1,7 +1,6 @@
 export const marketingNavigation = [
   { label: "Home", to: "/" },
   { label: "Services", to: "/#services" },
-  { label: "Products", to: "/#products" },
   { label: "About", to: "/#about" },
   { label: "Careers", to: "/careers" },
   { label: "Anphix Learn", to: "/anphix-learn" },
@@ -74,30 +73,4 @@ export const services = [
       "Career readiness support based on agreed requirements",
     ],
   },
-] as const;
-
-export const products = [
-  {
-    id: "dine",
-    title: "Anphix Dine",
-    audience: "Restaurants",
-    description: "Give diners a quick way to explore your menu using a mobile-friendly QR experience.",
-    features: ["Digital QR menus", "Menu categories and search", "Mobile-friendly experience"],
-    status: "Live demo",
-    url: "https://anphix-dine.netlify.app/demo",
-  },
-  {
-    id: "venue",
-    title: "Anphix Venue360",
-    audience: "Event venues",
-    description: "Showcase your venue, facilities and event spaces in a digital brochure that is easy to share.",
-    features: ["Venue showcase", "Photo galleries and brochure", "Enquiry pathways"],
-    status: "Live demo",
-    url: "https://venue360.anphix.com",
-  },
-] as const;
-
-export const plannedProducts = [
-  { title: "Hospital Queue Management", status: "Planned", description: "A proposed digital queue and appointment solution." },
-  { title: "Digital Wedding Invitations", status: "In development", description: "Customizable invitation experiences for wedding celebrations." },
 ] as const;

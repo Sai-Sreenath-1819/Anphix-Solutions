@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import Hero from "../components/Hero";
 import Services from "../components/Services";
-import ProductShowcase from "../components/ProductShowcase";
 import About from "../components/About";
 import Contact from "../components/Contact";
 
@@ -11,7 +10,6 @@ export default function Home() {
     <>
       <Hero />
       <Services />
-      <ProductShowcase />
       <About />
       <section className="marketing-cta" aria-labelledby="next-step-heading">
         <div className="marketing-container cta-layout">

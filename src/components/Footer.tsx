@@ -32,7 +32,6 @@ export default function Footer() {
               <li><Link to="/#services">Workforce Solutions</Link></li>
               <li><Link to="/#services">Technology Solutions</Link></li>
               <li><Link to="/anphix-learn">Training & Career Skills</Link></li>
-              <li><Link to="/#products">Digital Products</Link></li>
             </ul>
           </div>
           <div>

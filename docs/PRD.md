@@ -33,3 +33,5 @@ Admin/CMS, user accounts, database, payment gateway, booking engine, candidate t
 
 ## Scope approval - 16 December 2026
 All ten proposed V2.0 feature areas approved by Ananth. Business content and external integrations require verification before publication.
+
+Scope revision: Public product showcases, client portfolio and project demo links are excluded from V2.0 by owner decision.
