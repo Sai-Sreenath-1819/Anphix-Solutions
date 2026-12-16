@@ -1,217 +1,73 @@
-import {
-  AppBar,
-  Toolbar,
-  Button,
-  Box,
-  Typography,
-  IconButton,
-  Drawer,
-  List,
-  ListItem,
-  ListItemText,
-  Container,
-} from "@mui/material";
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import Drawer from "@mui/material/Drawer";
+import IconButton from "@mui/material/IconButton";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
-import { useState, useEffect } from "react";
-import { Link as RouterLink, useNavigate } from "react-router-dom";
-import Logo from "../assets/Anphix_Logo.png";
-
-import { NAV_ITEMS } from "../constants/navigation";
-import { useNavigation } from "../hooks/useNavigation";
+import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
+import Logo from "../assets/Anphix_Logo_Web.webp";
+import { marketingNavigation } from "../constants/marketingContent";
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const { handleScrollNav, isActive, highlightContact } = useNavigation();
-  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const { pathname, hash } = useLocation();
 
-  const FILTERED_NAV_ITEMS = NAV_ITEMS.slice(0, -1);
-
-  // Background effect
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  function isCurrent(to: string) {
+    if (to === "/") return pathname === "/" && !hash;
+    if (to.startsWith("/#")) return pathname + hash === to;
+    return pathname === to || pathname.startsWith(to + "/") || (to === "/anphix-learn" && pathname === "/anphix-learn-apply");
+  }
 
   return (
-    <>
-      <AppBar
-        position="fixed"
-        elevation={0}
-        sx={{
-          top: 12,
-          left: 0,
-          right: 0,
-          width: "95%",
-          mx: "auto",
-          borderRadius: "20px",
-          bgcolor: scrolled ? "primary.main" : "primary.dark",
-          color: "white",
-          boxShadow: "0px 8px 24px rgba(0,0,0,0.25)",
-          backdropFilter: "blur(8px)",
-          transition: "all 0.4s ease",
-        }}
-      >
-        <Container>
-          <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
-            {/* Logo */}
-            <Box
-  onClick={() => {
-    if (location.pathname === "/") {
-      window.scrollTo({ top: 0, behavior: "smooth" }); // ✅ Smooth scroll to top
-    } else {
-      navigate("/");
-    }
-  }}
-  sx={{
-    display: "flex",
-    alignItems: "center",
-    cursor: "pointer",
-  }}
->
-              <img
-                src={Logo}
-                alt="Anphix Logo"
-                style={{ height: 60, marginRight: 10 }}
-              />
-              <Typography variant="h6" fontWeight="bold">
-                Anphix Solutions
-              </Typography>
-            </Box>
-
-            {/* Desktop Menu */}
-            <Box sx={{ display: { xs: "none", md: "flex" }, gap: 2 }}>
-              {FILTERED_NAV_ITEMS.map((item) =>
-                item.type === "scroll" ? (
-                  <Button
-                    key={item.label}
-                    color="inherit"
-                    onClick={() => handleScrollNav(item.to)}
-                    sx={{
-                      color: isActive(item) ? "secondary.main" : "white",
-                      "&:hover": { color: "secondary.light" },
-                    }}
-                  >
-                    {item.label}
-                  </Button>
-                ) : (
-                  <RouterLink
-                    key={item.label}
-                    to={item.to}
-                    style={{ textDecoration: "none" }}
-                  >
-                    <Button
-                      color="inherit"
-                      sx={{
-                        color: isActive(item) ? "secondary.main" : "white",
-                        "&:hover": { color: "secondary.light" },
-                      }}
-                    >
-                      {item.label}
-                    </Button>
-                  </RouterLink>
-                )
-              )}
-
-              {/* Contact Button */}
-              <Button
-                variant="contained"
-                color="secondary"
-                onClick={() => handleScrollNav("contact")}
-                className={highlightContact ? "pulse" : ""}
-              >
-                Contact Us
-              </Button>
-            </Box>
-
-            {/* Mobile Menu */}
-            <Box sx={{ display: { xs: "block", md: "none" } }}>
-              <IconButton
-                onClick={() => setMobileOpen(true)}
-                sx={{ color: "white" }}
-              >
-                <MenuIcon />
-              </IconButton>
-            </Box>
-          </Toolbar>
-        </Container>
-      </AppBar>
-
-      {/* Mobile Drawer */}
+    <header className="anphix-header">
+      <div className="marketing-container header-inner">
+        <Link className="brand-lockup" to="/" aria-label="Anphix Solutions home">
+          <img src={Logo} width={54} height={50} alt="" />
+          <span className="brand-name">Anphix <span>Solutions</span></span>
+        </Link>
+        <nav className="desktop-navigation" aria-label="Main navigation">
+          {marketingNavigation.map(({ label, to }) => (
+            <Link key={to} to={to} aria-current={isCurrent(to) ? "page" : undefined} className="header-link">
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <Link className="marketing-button header-contact" to="/#contact">
+          Contact Us <ArrowOutwardIcon fontSize="small" />
+        </Link>
+        <div className="mobile-menu-toggle">
+          <IconButton aria-label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)} sx={{ color: "#fff" }}>
+            <MenuIcon />
+          </IconButton>
+        </div>
+      </div>
       <Drawer
         anchor="right"
-        open={mobileOpen}
-        onClose={() => setMobileOpen(false)}
-        PaperProps={{
-          sx: { bgcolor: "primary.main", color: "white", width: "70%" },
+        open={open}
+        onClose={() => setOpen(false)}
+        slotProps={{
+          paper: {
+            sx: { bgcolor: "#0B1628", color: "#fff", width: "min(340px, 88vw)", padding: 3 },
+          },
         }}
       >
-        <Box sx={{ display: "flex", justifyContent: "flex-end", p: 2 }}>
-          <IconButton
-            onClick={() => setMobileOpen(false)}
-            sx={{ color: "white" }}
-          >
+        <div className="drawer-heading">
+          <strong>Navigation</strong>
+          <IconButton aria-label="Close navigation" onClick={() => setOpen(false)} sx={{ color: "#fff" }}>
             <CloseIcon />
           </IconButton>
-        </Box>
-
-        <List>
-          {FILTERED_NAV_ITEMS.map((item) => (
-            <ListItem key={item.label} sx={{ textAlign: "center" }}>
-              {item.type === "scroll" ? (
-                <Button
-                  color="inherit"
-                  fullWidth
-                  onClick={() => {
-                    handleScrollNav(item.to);
-                    setMobileOpen(false);
-                  }}
-                  sx={{
-                    color: isActive(item) ? "secondary.main" : "white",
-                    "&:hover": { color: "secondary.light" },
-                  }}
-                >
-                  <ListItemText primary={item.label} />
-                </Button>
-              ) : (
-                <RouterLink
-                  to={item.to}
-                  style={{ textDecoration: "none", width: "100%" }}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <Button
-                    color="inherit"
-                    fullWidth
-                    sx={{
-                      color: isActive(item) ? "secondary.main" : "white",
-                      "&:hover": { color: "secondary.light" },
-                    }}
-                  >
-                    <ListItemText primary={item.label} />
-                  </Button>
-                </RouterLink>
-              )}
-            </ListItem>
+        </div>
+        <nav aria-label="Mobile navigation" className="mobile-navigation">
+          {marketingNavigation.map(({ label, to }) => (
+            <Link key={to} to={to} aria-current={isCurrent(to) ? "page" : undefined} onClick={() => setOpen(false)}>
+              {label}
+            </Link>
           ))}
-        </List>
-
-        {/* Mobile Contact */}
-        <Box textAlign="center" sx={{ my: 2 }}>
-          <Button
-            variant="contained"
-            color="secondary"
-            fullWidth
-            onClick={() => {
-              handleScrollNav("contact");
-              setMobileOpen(false);
-            }}
-          >
+          <Link className="marketing-button header-contact mobile-contact" to="/#contact" onClick={() => setOpen(false)}>
             Contact Us
-          </Button>
-        </Box>
+          </Link>
+        </nav>
       </Drawer>
-    </>
+    </header>
   );
 }

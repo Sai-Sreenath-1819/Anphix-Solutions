@@ -21,3 +21,6 @@ cd5a0f7 (changes updated) → 40ce5a3 → 8e67b17 → 02c449f → bc2430a; inher
 
 ## New entry format
 Date, phase/step, change, files, reason, tests/results, known limitations, commit hash and release status. Do not claim production release for develop-v2 changes.
+
+### Batch 1 - Branding and homepage redesign
+Plain navy hero, original logo, rewritten content, service cards, product demos and redesigned navigation. Lint, build, 9 functional checks and npm audit passed.

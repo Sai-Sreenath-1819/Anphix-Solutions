@@ -19,3 +19,5 @@ Typography: Plus Jakarta Sans for headings, Inter for body; approved proposal. U
 6. Clear contact/enquiry path; footer with meaningful links
 No fake stats, decorative filler, autoplay blocking screens or excessive motion. Replace unnecessary animation, respect reduced motion preference. Use real client assets only when approved; clearly distinguish generated illustration from client proof.
 Test 320, 375, 768, 1024 and 1440 CSS px plus actual mobile device when available. Ensure touch target usability, no horizontal overflow/overlap, keyboard focus, heading order, labels, consistent cards and errors. Validate longest content on smallest layout.
+
+Approved revision: plain image-free corporate design with original logo on navy background.

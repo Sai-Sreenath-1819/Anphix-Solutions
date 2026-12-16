@@ -1,6 +1,6 @@
 // src/components/LoadingScreen.tsx
 import { Box, Typography } from "@mui/material";
-import Logo from "../assets/Anphix_Logo.png";
+import Logo from "../assets/Anphix_Logo_Web.webp";
 
 export default function LoadingScreen() {
   return (
