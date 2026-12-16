@@ -1,0 +1,58 @@
+/* Image-free editorial design refinements; no additional UI dependencies. */
+.marketing-hero { padding: clamp(55px, 8vw, 105px) 0; }
+.hero-layout--modern { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(28px, 6vw, 75px); text-align: left; }
+.hero-layout--modern .hero-copy { max-width: none; }
+.hero-layout--modern .hero-copy h1 { font-size: clamp(2.3rem, 4.25vw, 3.85rem); line-height: 1.1; letter-spacing: -.04em; }
+.hero-layout--modern .hero-copy > p:not(.hero-kicker) { margin: 24px 0 28px; max-width: 600px; }
+.hero-layout--modern .hero-actions { justify-content: flex-start; }
+.hero-divisions { display: grid; gap: 13px; min-width: 0; }
+.hero-division-link { display: grid; grid-template-columns: 48px minmax(0,1fr) 20px; gap: 14px; align-items: center; padding: 19px; border: 1px solid #394552; border-radius: 14px; background: #1b232d; color: #fff; text-decoration: none; transition: background-color .18s ease, border-color .18s ease; }
+.hero-division-link:hover, .hero-division-link:focus-visible { background: #27313c; border-color: #5eead4; }
+.hero-division-icon { width: 48px; height: 48px; display: grid; place-items: center; background: #1b3e48; border-radius: 11px; color: #5eead4; }
+.hero-division-text { display: grid; gap: 4px; min-width: 0; }
+.hero-division-text strong { font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+.hero-division-text > span { color: #cbd5e1; font-size: 13px; line-height: 1.5; }
+.hero-division-arrow { color: #5eead4; }
+.service-divisions { display: grid; gap: 32px; }
+.service-division {
+  scroll-margin-top: 100px;
+  min-width: 0;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid #bccdd4;
+  border-top: 4px solid #0f766e;
+  border-radius: 16px;
+  background: #dce9eb;
+}
+.service-division#technology { background: #dce4ed; }
+.service-division#learning { background: #dceae5; }
+.division-heading { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #b7c9d0; display: grid; gap: 6px; }
+.division-heading h3 { margin: 0; color: #19232e; font-size: clamp(22px, 2.5vw, 28px); font-weight: 750; letter-spacing: -.025em; }
+.division-heading p { margin: 0; color: #475569; font-size: 14px; line-height: 1.6; }
+.division-service-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: stretch; }
+.division-service-grid .service-card { min-height: 235px; min-width: 0; border-color: #bdcdd3; transition: border-color .18s ease, box-shadow .18s ease; }
+.division-service-grid .service-card:hover { border-color: #9bbebc; box-shadow: 0 8px 24px rgba(16,23,32,.07); }
+.division-service-grid .service-card h4 { font-size: 20px; line-height: 1.35; letter-spacing: -.015em; margin: 0 0 10px; }
+.policy-content { max-width: 850px; }
+.policy-content h2 { margin: 29px 0 14px; }
+.policy-content a { color: #0d6861; overflow-wrap: anywhere; }
+.route-pending { text-align: center; padding: 28px; min-height: 140px; color: #475569; }
+.footer-policy-links { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px; }
+.footer-policy-links a { color: #d3e3ec; text-decoration: none; }
+.footer-policy-links a:hover { color: #5eead4; text-decoration: underline; }
+@media(max-width: 900px) {
+  .hero-layout--modern { grid-template-columns: 1fr; gap: 25px; }
+  .hero-layout--modern .hero-copy h1 { font-size: clamp(2.3rem, 5.8vw, 3.5rem); }
+}
+@media(max-width: 600px) {
+  .marketing-hero { padding: 42px 0; }
+  .hero-layout--modern .hero-actions { justify-content: stretch; display: grid; }
+  .hero-layout--modern .hero-copy h1 { font-size: clamp(2.1rem, 8.3vw, 3rem); }
+  .hero-division-link { padding: 14px; grid-template-columns: 40px minmax(0, 1fr) 18px; }
+  .hero-division-icon { width: 40px; height: 40px; }
+  .hero-division-text strong { font-size: 15px; }
+  .service-divisions { gap: 22px; }
+  .service-division { padding: 14px; border-radius: 12px; }
+  .division-service-grid { grid-template-columns: 1fr; gap: 12px; }
+  .division-service-grid .service-card { min-height: auto; }
+}
+@media(prefers-reduced-motion: reduce) { .hero-division-link,.division-service-grid .service-card { transition: none; } }

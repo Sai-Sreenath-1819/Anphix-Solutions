@@ -54,6 +54,28 @@ export const serviceDetails: Record<ServiceId, Detail> = {
     ],
     outcomes: ["Clearly defined requirements", "A simpler target workflow", "A solution designed around practical use"],
   },
+  maintenance: {
+    summary: "Support the long-term usefulness of your website through planned updates, practical troubleshooting and ongoing improvements.",
+    audience: "Businesses with an existing website, including small teams without dedicated web support.",
+    capabilities: [
+      { title: "Content and usability", text: "Discuss updates to service information, navigation, contact details and mobile usability." },
+      { title: "Website health", text: "Review performance, accessibility, broken links and technical issues as part of the agreed maintenance scope." },
+      { title: "Hosting and domain support", text: "Help identify hosting or domain configuration issues, subject to authorized access." },
+      { title: "Maintenance planning", text: "Agree responsibilities, update frequency, backup arrangements and support expectations before work begins." },
+    ],
+    outcomes: ["A clearer maintenance plan", "More current website information", "Prioritized technical improvements"],
+  },
+  digitization: {
+    summary: "Make everyday business information easier to capture, organize and use by identifying practical digital improvements.",
+    audience: "Small and growing businesses using manual records, spreadsheets or disconnected processes.",
+    capabilities: [
+      { title: "Process assessment", text: "Map how work, information and customer enquiries flow through your business." },
+      { title: "Digital records and forms", text: "Discuss appropriate ways to collect and organize necessary business information with clear access responsibilities." },
+      { title: "Reporting and dashboards", text: "Define the measures, source data and views needed for better operational visibility." },
+      { title: "Practical integrations", text: "Explore feasible automation and integration options, including their cost and ongoing support needs." },
+    ],
+    outcomes: ["More organized information", "Clearer business reporting needs", "Prioritized digitization opportunities"],
+  },
   training: {
     summary: "Build a foundation in technical concepts, develop hands-on practice and explore skills relevant to your career goals.",
     audience: "Students, graduates and professionals interested in technical upskilling.",

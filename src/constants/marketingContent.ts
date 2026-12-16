@@ -37,7 +37,7 @@ export const services = [
     details: [
       "Responsive corporate and small business websites",
       "Product catalogues and e-commerce experiences",
-      "Maintenance and enhancement discussions",
+      "Search-friendly structure and enquiry-focused design",
     ],
   },
   {
@@ -49,6 +49,28 @@ export const services = [
       "Custom web applications and digital workflows",
       "Business dashboards and data-driven interfaces",
       "Requirements discovery and integration planning",
+    ],
+  },
+  {
+    id: "maintenance",
+    category: "Technology Solutions",
+    title: "Website Maintenance & Technical Support",
+    description: "Keep your existing website useful, up to date and easier to manage with support tailored to your requirements.",
+    details: [
+      "Content updates, bug fixes and usability refinements",
+      "Hosting, domain and site health review",
+      "Performance and security-focused maintenance planning",
+    ],
+  },
+  {
+    id: "digitization",
+    category: "Technology Solutions",
+    title: "Business Digitization & Reporting",
+    description: "Move everyday manual processes towards organized digital records, simpler enquiry handling and clearer business information.",
+    details: [
+      "Digital forms, catalogues and workflow planning",
+      "Business dashboards and reporting requirements",
+      "Process improvement and practical automation planning",
     ],
   },
   {

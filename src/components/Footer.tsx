@@ -14,7 +14,7 @@ export default function Footer() {
               <img src={Logo} alt="" width={54} height={50} />
               <span className="brand-name">Anphix <span>Solutions</span></span>
             </Link>
-            <p>Connecting talent, technology and learning to help people and businesses move forward.</p>
+            <p>Talent. Technology. Transformation.</p>
             <div className="footer-social">
               {SOCIAL_LINKS.map((social) => {
                 const Icon = ICON_MAP[social.icon];
@@ -29,8 +29,8 @@ export default function Footer() {
           <div>
             <h2>Our solutions</h2>
             <ul>
-              <li><Link to="/services/recruitment">Workforce Solutions</Link></li>
-              <li><Link to="/services/web">Technology Solutions</Link></li>
+              <li><Link to="/services#workforce">Workforce Solutions</Link></li>
+              <li><Link to="/services#technology">Technology Solutions</Link></li>
               <li><Link to="/anphix-learn">Training & Career Skills</Link></li>
             </ul>
           </div>
@@ -44,7 +44,12 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="footer-bottom">© {new Date().getFullYear()} Anphix Solutions. All rights reserved.</div>
+        <div className="footer-bottom">© {new Date().getFullYear()} Anphix Solutions. All rights reserved.
+          <nav className="footer-policy-links" aria-label="Legal">
+            <Link to="/privacy">Privacy notice</Link>
+            <Link to="/terms">Website terms</Link>
+          </nav>
+        </div>
       </div>
     </footer>
   );

@@ -1,17 +1,22 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import Careers from "./pages/Careers";
-import JobDetails from "./pages/JobDetails";
-import Learn from "./pages/Learn";
-import Apply from "./pages/AnphixLearnApply";
 import ServicesPage from "./pages/ServicesPage";
-import ServiceDetails from "./pages/ServiceDetails";
-import ContactPage from "./pages/ContactPage";
 import "./styles/marketing.css";
 import "./styles/innerPages.css";
+import "./styles/modern.css";
+import SeoManager from "./components/SeoManager";
+
+const Careers = lazy(() => import("./pages/Careers"));
+const JobDetails = lazy(() => import("./pages/JobDetails"));
+const Learn = lazy(() => import("./pages/Learn"));
+const Apply = lazy(() => import("./pages/AnphixLearnApply"));
+const ServiceDetails = lazy(() => import("./pages/ServiceDetails"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Terms = lazy(() => import("./pages/Terms"));
 
 function NotFound() {
   return (
@@ -48,19 +53,24 @@ export default function App() {
   return (
     <div className="anphix-site">
       <a className="skip-link" href="#main-content">Skip to content</a>
+      <SeoManager />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="anphix-main">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/services/:serviceId" element={<ServiceDetails />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/careers" element={<Careers />} />
-          <Route path="/careers/:jobId" element={<JobDetails />} />
-          <Route path="/anphix-learn" element={<Learn />} />
-          <Route path="/anphix-learn-apply" element={<Apply />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={<div role="status" className="route-pending">Loading page…</div>}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:serviceId" element={<ServiceDetails />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/careers" element={<Careers />} />
+            <Route path="/careers/:jobId" element={<JobDetails />} />
+            <Route path="/anphix-learn" element={<Learn />} />
+            <Route path="/anphix-learn-apply" element={<Apply />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
     </div>

@@ -48,7 +48,7 @@ export default function Navbar() {
         onClose={() => setOpen(false)}
         slotProps={{
           paper: {
-            sx: { bgcolor: "#0B1628", color: "#fff", width: "min(340px, 88vw)", padding: 3 },
+            sx: { bgcolor: "#101720", color: "#fff", width: "min(340px, 88vw)", padding: 3 },
           },
         }}
       >

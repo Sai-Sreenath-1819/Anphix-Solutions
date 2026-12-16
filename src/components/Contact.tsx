@@ -1,14 +1,13 @@
 import { useState, type FormEvent } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import SectionHeading from "./ui/SectionHeading";
 import { COMPANY_INFO } from "../constants/companyInfo";
 import { services } from "../constants/marketingContent";
 import { courses } from "../constants/courseCatalog";
 import { JOBS } from "../constants/jobs";
-import { canSubmitEnquiries, whatsappNumber } from "../constants/enquiryConfig";
+import { canSubmitEnquiries } from "../constants/enquiryConfig";
 
 type Status = { kind: "idle" | "sending" | "success" | "error" | "draft"; text: string };
 type Enquiry = { name: string; email: string; service: string; message: string };
@@ -32,7 +31,6 @@ export default function Contact() {
   const serviceLabel = services.find((service) => service.id === enquiry.service)?.title || "General enquiry";
   const draft = `Name: ${enquiry.name.trim()}\nEmail: ${enquiry.email.trim()}\nService: ${serviceLabel}\n\n${enquiry.message.trim()}`;
   const emailLink = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent("Anphix Solutions — " + serviceLabel)}&body=${encodeURIComponent(draft)}`;
-  const whatsappLink = whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello Anphix Solutions, I would like to discuss " + (enquiry.service ? serviceLabel : "your services") + ".")}` : "";
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -80,7 +78,6 @@ export default function Contact() {
             <h3>Get in touch</h3>
             <a className="contact-method" href={`mailto:${COMPANY_INFO.email}`}><EmailOutlinedIcon aria-hidden="true" /><span><strong>Email</strong>{COMPANY_INFO.email}</span></a>
             <a className="contact-method" href={`tel:${COMPANY_INFO.phone.replace(/\s/g, "")}`}><PhoneOutlinedIcon aria-hidden="true" /><span><strong>Phone</strong>{COMPANY_INFO.phone}</span></a>
-            {whatsappLink && <a className="marketing-button marketing-button--outline" href={whatsappLink} target="_blank" rel="noopener noreferrer"><WhatsAppIcon fontSize="small" /> WhatsApp enquiry<span className="sr-only"> (opens in a new tab)</span></a>}
             <p className="contact-location">{COMPANY_INFO.address}</p>
             <p className="small-note">Please share only the details needed for your enquiry. Do not send passwords, payment information, identity documents or other sensitive information.</p>
           </aside>
@@ -93,6 +90,7 @@ export default function Contact() {
             <label className="form-field"><span>What can we help with?</span><select name="service" value={enquiry.service} onChange={(e) => update("service", e.target.value)} disabled={status.kind === "sending"}><option value="">General enquiry</option>{services.map((service) => <option key={service.id} value={service.id}>{service.title}</option>)}</select></label>
             <label className="form-field"><span>Your message</span><textarea name="message" rows={5} value={enquiry.message} onChange={(e) => update("message", e.target.value)} maxLength={2000} required disabled={status.kind === "sending"} /></label>
             <p className="small-note">{canSubmitEnquiries ? "Your enquiry will be sent to the configured website form service." : "This form prepares an email in your email app. You choose when to send it."}</p>
+            <p className="small-note">See our <Link className="text-link" to="/privacy">privacy notice</Link> for information about enquiry data.</p>
             <button className="marketing-button marketing-button--primary" type="submit" disabled={status.kind === "sending"}>{status.kind === "sending" ? "Submitting…" : canSubmitEnquiries ? "Submit enquiry" : "Prepare email"}</button>
             {status.text && <p role={status.kind === "error" ? "alert" : "status"} className={`form-status form-status--${status.kind}`}>{status.text}</p>}
             {status.kind === "error" && <a className="text-link" href={emailLink}>Open email instead</a>}

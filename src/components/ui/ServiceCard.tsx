@@ -16,13 +16,12 @@ type ServiceCardProps = {
 };
 
 export default function ServiceCard({
-  id, title, category, description, details, icon: Icon, expanded, onToggle,
+  id, title, description, details, icon: Icon, expanded, onToggle,
 }: ServiceCardProps) {
   return (
     <article className="service-card">
       <span className="service-icon" aria-hidden="true"><Icon /></span>
-      <p className="service-category">{category}</p>
-      <h3>{title}</h3>
+      <h4>{title}</h4>
       <p className="service-description">{description}</p>
       <div className="card-action-row"><Link className="text-link" to={`/services/${id}`}>View service <ArrowForwardIcon fontSize="small" /></Link></div>
       <button

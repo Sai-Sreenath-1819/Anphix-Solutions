@@ -15,9 +15,10 @@ export default function Apply() {
             {selected ? (
               <div className="information-card">
                 <h2>Request course information</h2>
+                <p className="inner-category">{selected.level}</p>
                 <p>{selected.summary}</p>
                 <ul>{selected.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
-                <p>We will confirm the current duration, fees, schedule and availability before enrolment.</p>
+                <p>We will confirm trainer and batch availability, duration, fees, schedule and curriculum before enrolment. An enquiry does not confirm a seat or guarantee certification or placement.</p>
                 <Link className="marketing-button marketing-button--primary" to={`/contact?service=training&course=${selected.id}`}>Contact the learning team</Link>
               </div>
             ) : (
